@@ -1,0 +1,424 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import "tailwindcss";
+
+
+@theme{
+    --font-display: "Poppins", "sans-serif";
+    --breakpoint-3xl: 1920px;
+    --color-primary: #875cf5;
+}
+
+@layer base{
+    html{
+        font-family: var(--font-display);
+    }
+
+    body{
+        background: linear-gradient(135deg, #faf8ff 0%, #f5f0ff 25%, #fcfbfc 50%, #f8f5ff 75%, #fdfcff 100%);
+        background-attachment: fixed;
+        overflow-x: hidden;
+        min-height: 100vh;
+    }
+}
+
+/* ===== ANIMATIONS ===== */
+
+/* Fade In Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Slide In from Left */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Slide In from Right */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Slide In from Bottom */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scale In Animation */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Float Animation */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Shimmer Animation for loading states */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* Gradient Shift Animation */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ===== ANIMATION UTILITY CLASSES ===== */
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-in-left {
+    animation: slideInLeft 0.5s ease-out forwards;
+}
+
+.animate-slide-in-right {
+    animation: slideInRight 0.5s ease-out forwards;
+}
+
+.animate-slide-in-up {
+    animation: slideInUp 0.5s ease-out forwards;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Staggered animation delays */
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+
+/* ===== BACKGROUND PATTERNS ===== */
+
+/* Subtle dot pattern */
+.bg-pattern-dots {
+    background-image: radial-gradient(circle, rgba(135, 92, 245, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Subtle grid pattern */
+.bg-pattern-grid {
+    background-image: 
+        linear-gradient(rgba(135, 92, 245, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(135, 92, 245, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* Finance-themed subtle pattern */
+.bg-pattern-finance {
+    background-image: 
+        radial-gradient(ellipse at 20% 30%, rgba(135, 92, 245, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(168, 85, 247, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(139, 92, 246, 0.04) 0%, transparent 70%);
+}
+
+/* Gradient mesh background */
+.bg-gradient-mesh {
+    background: 
+        radial-gradient(at 40% 20%, rgba(147, 51, 234, 0.08) 0px, transparent 50%),
+        radial-gradient(at 80% 0%, rgba(168, 85, 247, 0.06) 0px, transparent 50%),
+        radial-gradient(at 0% 50%, rgba(139, 92, 246, 0.05) 0px, transparent 50%),
+        radial-gradient(at 80% 50%, rgba(124, 58, 237, 0.04) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(167, 139, 250, 0.06) 0px, transparent 50%),
+        radial-gradient(at 80% 100%, rgba(196, 181, 253, 0.05) 0px, transparent 50%),
+        radial-gradient(at 0% 0%, rgba(221, 214, 254, 0.08) 0px, transparent 50%);
+}
+
+/* ===== GLASSMORPHISM EFFECTS ===== */
+
+.glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-purple {
+    background: rgba(139, 92, 246, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+/* ===== COMPONENT STYLES ===== */
+
+.input-box{
+    @apply w-full flex justify-between gap-3 text-sm text-black bg-slate-100 rounded px-4 py-3 mb-4 mt-3 border border-slate-200 outline-none transition-all duration-300;
+}
+
+.input-box:focus {
+    @apply border-purple-300 bg-white shadow-sm shadow-purple-100;
+}
+
+
+.btn-primary{
+    @apply w-full text-sm font-medium text-white bg-violet-500 shadow-lg shadow-purple-600/5 p-2.5 rounded-md my-1 transition-all duration-300;
+}
+
+.btn-primary:hover {
+    @apply bg-purple-600 shadow-purple-300/30 transform -translate-y-0.5;
+}
+
+.btn-primary:active {
+    @apply transform translate-y-0;
+}
+
+
+.card{
+    @apply bg-white p-6 rounded-2xl shadow-md shadow-gray-100 border border-gray-200/50 transition-all duration-300;
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+.card:hover {
+    @apply shadow-lg shadow-purple-100/50 border-purple-100/50;
+}
+
+.card-btn {
+    @apply flex items-center gap-3 text-[12px] font-medium text-gray-700 hover:text-purple-500 bg-gray-50 hover:bg-purple-50 px-4 py-1.5 rounded-lg border border-gray-200/50 cursor-pointer transition-all duration-200;
+}
+
+.card-btn:hover {
+    @apply transform -translate-y-0.5 shadow-sm;
+}
+   
+.add-btn {
+    @apply flex items-center gap-1.5 text-xs md:text-sm font-medium text-purple-600 whitespace-nowrap bg-purple-50 border border-purple-100 rounded-lg px-4 py-2 cursor-pointer transition-all duration-200;
+}
+
+.add-btn:hover {
+    @apply bg-purple-100 border-purple-200 transform -translate-y-0.5 shadow-sm shadow-purple-100;
+}
+
+.add-btn-fill {
+    @apply text-white bg-primary;
+}
+
+.add-btn-fill:hover {
+    @apply bg-purple-600;
+}
+
+/* ===== DECORATIVE ELEMENTS ===== */
+
+/* Floating decorative circles */
+.decorative-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.decorative-circle-1 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    animation: float 6s ease-in-out infinite;
+}
+
+.decorative-circle-2 {
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.08) 0%, transparent 70%);
+    bottom: 50px;
+    left: -50px;
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+.decorative-circle-3 {
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(196, 181, 253, 0.1) 0%, transparent 70%);
+    top: 40%;
+    right: 10%;
+    animation: float 7s ease-in-out infinite;
+}
+
+/* ===== SCROLLBAR STYLING ===== */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #c4b5fd 0%, #a78bfa 100%);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #a78bfa 0%, #8b5cf6 100%);
+}
+
+/* ===== LOADING SKELETON ===== */
+
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+}
+
+/* ===== HOVER EFFECTS ===== */
+
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -8px rgba(139, 92, 246, 0.15);
+}
+
+.hover-glow {
+    transition: box-shadow 0.3s ease;
+}
+
+.hover-glow:hover {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+}
+
+/* ===== GRADIENT TEXT ===== */
+
+.gradient-text {
+    background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 50%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ===== STAT CARD ENHANCEMENTS ===== */
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(30%, -30%);
+}
+
+/* ===== CHART CONTAINER ENHANCEMENTS ===== */
+
+.chart-container {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(250, 248, 255, 1) 100%);
+    border-radius: 16px;
+}
+
+/* ===== TRANSACTION LIST ENHANCEMENTS ===== */
+
+.transaction-item {
+    transition: all 0.2s ease;
+}
+
+.transaction-item:hover {
+    background: linear-gradient(90deg, rgba(139, 92, 246, 0.05) 0%, transparent 100%);
+    padding-left: 12px;
+}
+
+/* ===== EMPTY STATE STYLING ===== */
+
+.empty-state {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.05) 0%, rgba(168, 85, 247, 0.03) 100%);
+    border: 2px dashed rgba(139, 92, 246, 0.2);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+}
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+
+@media (max-width: 768px) {
+    .decorative-circle {
+        display: none;
+    }
+}
